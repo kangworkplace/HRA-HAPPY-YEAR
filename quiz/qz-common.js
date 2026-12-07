@@ -131,8 +131,8 @@ window.QZ = (() => {
 
   // ---------- 운영단 잠금 (진행 화면 · 문제 편집) ----------
   // 비밀번호 원문 대신 SHA-256 값만 저장. 정적 사이트라 "가벼운 잠금"이에요 (참가자가 실수로 들어오는 것 방지용).
-  const STAFF_HASH = "8b5b442082c82a9d314e40e1cb3fb4d2575e1f2d8da116350bebc087ca2433d7";
-  const STAFF_KEY = "qz-staff-ok", STAFF_HOURS = 12;
+  const STAFF_HASH = "158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab";
+  const STAFF_KEY = "qz-staff-ok2", STAFF_HOURS = 12; // 비밀번호를 바꾸면 이 이름도 바꿔서 예전 통과 기록을 무효로
   async function sha256(s) {
     const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
     return Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, "0")).join("");
@@ -149,7 +149,7 @@ window.QZ = (() => {
         <input type="password" placeholder="운영단 비밀번호" required autofocus>
         <p class="gate-err"></p>
         <button class="btn gold">들어가기</button>
-        <a href="../quiz.html" class="gate-back">← 송년회 사이트로</a></form>`;
+        <a href="qr.html" class="gate-back">← 참가자 QR 화면으로</a></form>`;
       document.body.appendChild(box);
       const f = box.querySelector("form"), inp = f.querySelector("input");
       setTimeout(() => inp.focus(), 50);
