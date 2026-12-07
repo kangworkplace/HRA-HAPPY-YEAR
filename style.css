@@ -38,6 +38,7 @@ a { color: inherit; }
 body[data-page="rsvp"] .bg-img { background-image: var(--img-hall); background-position: center 30%; }
 body[data-page="program"] .bg-img { background-image: var(--img-castle-moon); }
 body[data-page="letters"] .bg-img { background-image: var(--img-owl-moon); background-position: 70% center; }
+body[data-page="quiz"] .bg-img { background-image: var(--img-hall); background-position: center 30%; }
 .bg::after {
   content: ""; position: absolute; inset: 0;
   background:
@@ -606,3 +607,16 @@ body.intro-on { overflow: hidden; }
 .intro-play { position: absolute; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; padding: 14px 30px;
   border-radius: 999px; color: #2a1d08; background: linear-gradient(#f0dca8, var(--gold-deep)); border: 0; }
 .intro-play[hidden] { display: none; }
+
+/* ---------- 카훗 탭 (마법 모자의 시험) ---------- */
+.quiz-tab { max-width: 560px; margin: 0 auto 60px; display: grid; gap: 18px; }
+.quiz-join { text-align: center; }
+.quiz-join h2 { margin: 6px 0 16px; }
+.quiz-qr { display: inline-block; padding: 12px; border-radius: 12px; background: #fff8e6; box-shadow: inset 0 0 0 2px #c9a86a; min-width: 244px; min-height: 244px; }
+.quiz-qr img, .quiz-qr canvas { display: block; margin: 0 auto; }
+.quiz-url { font-size: 14px; color: #6b5434; word-break: break-all; margin: 10px 0 4px; }
+.quiz-steps { text-align: left; max-width: 340px; margin: 12px auto 18px; padding-left: 1.3em; line-height: 1.9; }
+.quiz-actions { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.quiz-actions .btn.gold { text-decoration: none; padding: 14px 34px; font-size: 18px; }
+.quiz-staff { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
+.quiz-staff .btn { text-decoration: none; }

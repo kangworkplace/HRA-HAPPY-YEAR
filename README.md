@@ -10,6 +10,8 @@
 | `letters.html` | 부엉이 탑 | 교수님께 편지 → 구글 시트 "롤링페이퍼". 공개 화면엔 편지 수만 표시. 편지 비밀번호로 **내가 쓴 편지 보기·수정** |
 | `admin.html` | 운영단 방 | 비밀번호를 넣으면 참석자 명단·롤링페이퍼 전체 열람 (사이트 하단 "운영단 🔒") |
 
+| `quiz.html` (카훗 탭) | 마법 모자의 시험 | 참가자 QR(이미지 저장 가능) + 운영단 링크. 진행 `quiz/host.html`·편집 `quiz/edit.html`은 비밀번호 필요. 설정·사용법은 `quiz/README.md` |
+
 페이지를 옮겨도 배경음악이 끊기지 않도록 본문만 바꿔 끼우는 방식입니다.
 
 ## 파일
@@ -59,9 +61,9 @@
 `scriptUrl`이 비어 있으면 "체험 모드"로 동작하며 입력 내용은 각자 브라우저에만 저장됩니다.
 
 ## 2. 인터넷에 올리기 (GitHub Pages)
-1. GitHub 저장소: https://github.com/a01099226860-tech/HRA-HAPPY-YEAR (Public)
+1. GitHub 저장소: https://github.com/kangworkplace/HRA-HAPPY-YEAR (Public)
 2. 이 폴더의 파일을 업로드 (Add file → Upload files). `AI_활용_기록표.xlsx`는 올리지 마세요.
 3. 저장소 **Settings → Pages → Branch: main / (root) → Save**
-4. 1~2분 후 https://a01099226860-tech.github.io/HRA-HAPPY-YEAR/ 로 접속
+4. 1~2분 후 https://kangworkplace.github.io/HRA-HAPPY-YEAR/ 로 접속
 
 탭 바로가기 링크: 주소 끝에 `#rsvp`, `#program`, `#letters`를 붙이면 해당 탭이 열립니다.

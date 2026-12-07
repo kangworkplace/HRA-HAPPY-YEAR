@@ -174,7 +174,7 @@
   }
 
   /* ================= 페이지 이동 (음악이 끊기지 않게 본문만 교체) ================= */
-  const inits = { home: initHome, rsvp: initRsvp, program: initProgram, letters: initLetters, admin: initAdmin, floor: initFloor };
+  const inits = { home: initHome, rsvp: initRsvp, program: initProgram, letters: initLetters, admin: initAdmin, floor: initFloor, quiz: initQuiz };
 
   function initFloor(main) {
     const g = main.querySelector("#tables");
@@ -525,6 +525,42 @@
     try { s = await api.summary("letters"); } catch { return; }
     if (!main.isConnected) return;
     $("#letter-count", main).textContent = s.count;
+  }
+
+  /* ================= 카훗 탭: 참가자 QR ================= */
+  function loadScript(src) {
+    return new Promise((ok, no) => {
+      if ([...document.scripts].some(s => s.src === src)) return ok();
+      const s = document.createElement("script");
+      s.src = src; s.onload = ok; s.onerror = no;
+      document.head.appendChild(s);
+    });
+  }
+  async function initQuiz(main) {
+    const url = new URL("quiz/", location.href.split("#")[0]).href;
+    $("#quiz-url", main).textContent = url.replace(/^https?:\/\//, "");
+    $("#quiz-join", main).href = url;
+    const box = $("#quiz-qr", main);
+    try {
+      await loadScript("https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js");
+      new QRCode(box, { text: url, width: 220, height: 220, colorDark: "#2a1d08", colorLight: "#fff8e6", correctLevel: QRCode.CorrectLevel.M });
+    } catch { box.textContent = "QR을 불러오지 못했어요. 아래 주소로 접속하세요."; }
+    $("#quiz-qr-save", main).addEventListener("click", () => {
+      // 인쇄·공지용 QR (제목 포함 PNG)
+      const src = box.querySelector("canvas");
+      if (!src) return;
+      const c = document.createElement("canvas"), g = c.getContext("2d");
+      c.width = 720; c.height = 860;
+      g.fillStyle = "#fff8e6"; g.fillRect(0, 0, c.width, c.height);
+      g.fillStyle = "#2a1d08"; g.textAlign = "center";
+      g.font = "bold 44px 'Gowun Batang', serif"; g.fillText("마법 모자의 시험", 360, 80);
+      g.font = "26px 'Gowun Batang', serif"; g.fillText("QR을 찍고 입학하세요 · HRA 2026", 360, 124);
+      g.imageSmoothingEnabled = false; g.drawImage(src, 100, 160, 520, 520);
+      g.font = "22px sans-serif"; g.fillText(url.replace(/^https?:\/\//, ""), 360, 740);
+      g.font = "24px 'Gowun Batang', serif"; g.fillText("큰 화면의 PIN 4자리를 넣어주세요", 360, 800);
+      const a = document.createElement("a");
+      a.href = c.toDataURL("image/png"); a.download = "마법모자의시험_참가자QR.png"; a.click();
+    });
   }
 
   /* ================= 운영단 페이지 (비밀번호 필요) ================= */
