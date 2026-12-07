@@ -9,7 +9,7 @@ window.QZ = (() => {
   //   비어 있으면 "연습 모드": 같은 브라우저의 탭끼리만 연결돼요.
   const CFG = {
     supabaseUrl: "https://pinjcazwrjhqvwmqidgf.supabase.co",
-    supabaseKey: "",   // 예: "sb_publishable_..." (공개용 키. secret 키는 절대 넣지 마세요)
+    supabaseKey: "sb_publishable_4wqLUcsIK95bfxl0uNL6eA_GCRKfnBN", // 공개용 키 (secret 키는 절대 넣지 마세요)
   };
   const params = new URLSearchParams(location.search);
   const LOCAL = params.has("local") || !CFG.supabaseUrl || !CFG.supabaseKey || !window.supabase;
