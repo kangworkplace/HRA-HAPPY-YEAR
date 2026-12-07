@@ -90,7 +90,7 @@ body[data-page="quiz"] .bg-img { background-image: var(--img-hall); background-p
   border-bottom: 1px solid rgba(228,204,150,.12);
 }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--serif); letter-spacing: .15em; color: var(--gold); font-size: 14px; white-space: nowrap; }
-.nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
 .nav::-webkit-scrollbar { display: none; }
 .nav a { text-decoration: none; color: var(--muted); font-size: 14px; padding: 6px 14px; border-radius: 999px; white-space: nowrap; transition: .2s; }
 .nav a:hover { color: var(--gold); }
@@ -423,8 +423,9 @@ legend { font-weight: 700; font-size: 14px; margin-bottom: 6px; width: 100%; }
 @media (max-width: 560px) {
   .topbar { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 16px; }
   .brand { justify-content: center; }
-  .nav { justify-content: space-between; }
-  .nav a { padding: 6px 10px; font-size: 13px; }
+  .nav { justify-content: center; gap: 4px 2px; }
+  .nav a { padding: 5px 9px; font-size: 13px; }
+  .nav-long { display: none; }
   .houses { grid-template-columns: repeat(2, 1fr); }
   .tl-btn { grid-template-columns: 1fr auto; }
   .tl-time { grid-column: 1 / -1; }
